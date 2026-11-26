@@ -7,7 +7,7 @@ const RecognitionCard = ({ title, issuer, date, badge, note, index }) => (
     initial={{ opacity: 0, scale: 0.95 }}
     whileInView={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.5, delay: index * 0.1 }}
-    viewport={{ once: true }}
+    viewport={{ once: false, amount: 0.35 }}
     className="p-8 rounded-2xl bg-sand-card border border-sand-border hover:border-bronze shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
   >
     <div className="absolute -top-12 -right-12 w-24 h-24 bg-amber-200/40 rounded-full blur-xl group-hover:bg-amber-300/50 transition-all" />
@@ -45,16 +45,16 @@ const RecognitionCard = ({ title, issuer, date, badge, note, index }) => (
 const Testimonials = () => {
   return (
     <section id="testimonials" className="section-container relative bg-sand-light">
-      <SectionLabel text="HONORS & RECOGNITIONS // 07" className="mb-8" />
+      <SectionLabel text="KIND WORDS // 07" className="mb-8" />
 
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
         <div>
           <h2 className="font-display font-bold text-4xl md:text-6xl text-espresso-dark leading-tight">
-            INDUSTRY <span className="text-bronze">RECOGNITIONS</span> &<br/>
-            TRACK RECORD
+            MOMENTS THAT <span className="text-bronze">MEANT</span><br/>
+            SOMETHING
           </h2>
           <p className="text-espresso-body text-sm md:text-base font-sans mt-3 max-w-xl font-medium">
-            Key milestones acknowledging technical excellence in full-stack architecture, API optimization, and agentic workflows.
+            Not trophies. Just the times a team, or a client I had never met, told me the work felt looked after.
           </p>
         </div>
 

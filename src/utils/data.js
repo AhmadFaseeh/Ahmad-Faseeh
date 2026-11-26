@@ -1,18 +1,18 @@
 export const PERSONAL_INFO = {
   name: "Muhammad Ahmad Faseeh",
   firstName: "Ahmad",
-  title: "Software Engineer Python / FastAPI · Docker · Full-Stack",
-  role: "Software Engineer & Full-Stack Architect",
+  title: "Software Engineer · Python, FastAPI, Docker, React",
+  role: "Software Engineer",
   location: "Lahore, Punjab, PK",
   email: "muhammadahmadfaseeh5@gmail.com",
   phone: "0320-6493816",
   resume: "/Muhammad_Ahmad_Fasih.pdf",
   github: "https://github.com/AhmadFaseeh",
   linkedin: "https://linkedin.com/in/muhammadahmadfaseeh",
-  bio: "Software Engineer with hands-on experience building scalable backend services in Python (FastAPI), Node.js, and Next.js, and interactive front-ends in React.js. Skilled in containerizing and deploying applications with Docker, designing RESTful & GraphQL APIs, and writing clean, readable, reusable, and well-documented code with strong analytical reasoning for debugging and evaluating architectural trade-offs.",
+  bio: "I build software in Lahore, mostly with Python, FastAPI, Docker, and React. I like code that a teammate can open six months later and still understand. The part that stays with me is smaller than the stack: someone uses what I made, and it feels steady in their hands.",
   stats: [
     { value: "02+", label: "Years Experience", numeric: 2 },
-    { value: "12+", label: "Production Projects", numeric: 12 },
+    { value: "08+", label: "Production Projects", numeric: 8 },
     { value: "25+", label: "Technologies Mastered", numeric: 25 },
     { value: "99.9%", label: "Clean Architecture", numeric: 99.9 }
   ],
@@ -51,7 +51,9 @@ export const TECHNICAL_SKILLS = {
     { name: "Three.js / WebGL", level: 85, tag: "3D Graphics" },
     { name: "Tailwind CSS", level: 95, tag: "Styling" },
     { name: "Redux Toolkit", level: 88, tag: "State" },
-    { name: "Framer Motion", level: 90, tag: "Micro-UX" }
+    { name: "Framer Motion", level: 90, tag: "Micro-UX" },
+    { name: "Electron", level: 86, tag: "Desktop" },
+    { name: "i18next", level: 88, tag: "i18n" }
   ],
   databases: [
     { name: "PostgreSQL", level: 90, tag: "Primary RDBMS" },
@@ -84,42 +86,42 @@ export const WORK_EXPERIENCE = [
     role: "Software Engineer & Full Stack Developer",
     company: "IT KUMAIL",
     location: "Lahore, Punjab",
-    period: "Jul 2025 – Present",
+    period: "Jul 2025 to Present",
     type: "Full-Time",
     highlights: [
-      "Design, develop, and maintain efficient, high-quality, reusable code in Python, TypeScript, and Node.js, applying clean architecture principles (layered services, repositories, DTOs) for long-term maintainability.",
-      "Build high-performance RESTful APIs using FastAPI and Express, with JWT/OAuth authentication, complex business logic, and asynchronous workflows across multiple SaaS products.",
-      "Developed and integrated FastAPI-based services within the company's CRM system, building data-processing endpoints and connecting CRM backend logic with the broader SaaS ecosystem.",
-      "Containerized services with Docker writing Dockerfiles and Docker Compose configurations and deployed to Vercel/Cloudflare, ensuring consistent, reliable environments across development and production.",
-      "Benchmark and continuously optimize backend and API response performance through real-time server health monitoring, load testing, and query optimization on PostgreSQL, translating results into concrete engineering improvements.",
-      "Evaluate and document trade-offs between competing technical approaches (schema design, caching strategy, concurrency handling), producing clear written rationale for architectural decisions shared with the team.",
-      "Integrate automated payment systems (Stripe & PayPal), managing subscription lifecycles, webhooks, retry logic, and secure transaction flows."
+      "I write Python, TypeScript, and Node.js that the next person can read without guessing. Services, repositories, and clear data shapes keep the work kind to the team.",
+      "I build APIs with FastAPI and Express, with login that people can trust, and business rules that do not fall apart when the day gets busy.",
+      "I built Cerahi's CRM on Node, Express, and MongoDB, from the first inquiry through production and the books, so the factory did not have to live in a spreadsheet.",
+      "Docker keeps the same app honest on my machine and in production. I ship through Vercel and Cloudflare.",
+      "When something feels slow, I stay with it. Load tests, Postgres queries, and a little patience usually show where the time went.",
+      "I write down why we chose one path over another, so a decision made on a tired evening still makes sense in the morning.",
+      "Stripe and PayPal sit in the products I touch: subscriptions, webhooks, and payments that should never surprise the person paying."
     ],
     tech: ["Python", "FastAPI", "Docker", "Node.js", "TypeScript", "PostgreSQL", "Redis", "Stripe", "PayPal", "Vercel", "Cloudflare"]
   },
   {
-    role: "WordPress & Front-End Developer",
+    role: "Front-End Developer",
     company: "IT KUMAIL",
     location: "Lahore, Punjab",
-    period: "Jul 2025 – March 2026",
+    period: "Jul 2025 to March 2026",
     type: "Full-Time",
     highlights: [
-      "Developed interactive UI components using React.js and GSAP, and integrated an AI-powered chatbot to automate visitor query handling gaining direct exposure to deploying and refining AI-driven product features.",
-      "Diagnosed and resolved bugs, security vulnerabilities, and performance issues through systematic root-cause analysis across live web applications, including query optimization and caching (Redis).",
-      "Customized back-end logic and integrated third-party APIs to extend application functionality, ensuring readable and maintainable code across the stack.",
-      "Optimized large-scale applications for Core Web Vitals, achieving high Lighthouse scores through advanced caching, lazy loading, and render-blocking resolution."
+      "I shaped React screens with GSAP so movement felt like a guide, not a trick. A small chatbot learned to answer the questions visitors kept repeating.",
+      "Live bugs are personal. I traced them to the real cause, tightened queries, and let Redis hold the answers people ask for twice.",
+      "I joined third party APIs without burying the logic, so the product could grow and still be read by a human.",
+      "Pages got lighter. Caching, lazy loading, and fewer things blocking the first paint made them feel quick on an ordinary phone."
     ],
-    tech: ["React.js", "GSAP", "PHP", "WordPress", "Redis", "Core Web Vitals", "AI Chatbot", "REST APIs"]
+    tech: ["React.js", "GSAP", "Redis", "Core Web Vitals", "AI Chatbot", "REST APIs"]
   },
   {
     role: "Freelance Web Developer",
     company: "Upwork",
     location: "Remote",
-    period: "Feb 2025 – Jul 2025",
+    period: "Feb 2025 to Present",
     type: "Freelance",
     highlights: [
-      "Delivered multiple client projects spanning JavaScript/TypeScript web application development, RESTful API integrations, and custom React front-ends for international clients.",
-      "Implemented responsive layouts, state management architectures, and high-converting checkout and lead generation workflows."
+      "People I have never met trusted me with their product. I built React fronts, wired APIs, and tried to leave every screen a little kinder than I found it.",
+      "Layouts, state, and checkout flows were the daily work. The quiet goal was the same: a person finishes what they came to do."
     ],
     tech: ["React.js", "JavaScript", "TypeScript", "Node.js", "REST APIs", "Tailwind CSS", "Next.js"]
   }
@@ -130,30 +132,61 @@ export const EDUCATION = [
     degree: "Bachelor of Science in Software Engineering",
     institution: "PMAS Arid Agriculture University",
     location: "Lahore, Punjab",
-    period: "Oct 2023 – Present",
+    period: "Oct 2023 to Present",
     status: "In Progress",
-    description: "Focusing on Software Architecture, Distributed Systems, Data Structures, Relational Database Engineering, and Modern Web Engineering paradigms."
+    description: "Still a student, still hungry. Architecture, distributed systems, data structures, and databases are the classes. Building real products is how they settle in."
   },
   {
     degree: "Intermediate in Computer Science (ICS)",
     institution: "Superior College",
     location: "Piplan, Punjab",
-    period: "Sep 2021 – Jun 2023",
+    period: "Sep 2021 to Jun 2023",
     status: "Completed",
-    description: "Built fundamental foundations in Computer Science, Object-Oriented Programming, C++, Boolean Logic, and Mathematical Problem Solving."
+    description: "Piplan is where the curiosity started. C++, logic, and long evenings with problems that did not care how late it was."
   }
 ];
 
 export const PROJECTS = [
   {
+    id: "usda-video",
+    title: "USDA Video Platform",
+    subtitle: "Multilingual Food Education Video Platform",
+    category: "Full-Stack Video Platform",
+    period: "Aug 2026 to Oct 2026",
+    featured: true,
+    statusLabel: "Built for a client",
+    tech: ["React.js", "TypeScript", "REST APIs", "i18next", "JWT", "Admin Dashboard"],
+    description: "People needed a calm place to learn about food. I built a video home with clear categories, eight languages, and an admin who can see who watched, and for how long. Search and a QR code keep the next lesson one step away.",
+    metrics: ["8-language i18next UI", "JWT admin dashboard", "Watch-time reporting", "Search suggestions & QR"],
+    image: "/usda-video.svg",
+    demoLink: "",
+    githubLink: ""
+  },
+  {
+    id: "gude-kiosk",
+    title: "GUDE Windows Kiosk",
+    subtitle: "Offline Touchscreen Kiosk for Gude Landfill Park",
+    category: "Windows Kiosk · Electron",
+    lane: "desktop",
+    period: "Sep 2026 to Nov 2026",
+    featured: true,
+    statusLabel: "Built for a client",
+    tech: ["Electron", "React.js", "TypeScript", "Vite", "electron-builder", "NSIS"],
+    description: "A park kiosk cannot ask the wifi for permission. I made an offline Windows app visitors can swipe through in English, Spanish, and Traditional Chinese. If it stumbles, it gets back up. The floor should never feel the crash.",
+    metrics: ["Offline local playback", "3-language touch UI", "NSIS per-machine installer", "Crash recovery"],
+    image: "/gude-kiosk.svg",
+    demoLink: "",
+    githubLink: ""
+  },
+  {
     id: "cerahi-crm",
     title: "Cerahi Industries CRM",
-    subtitle: "Enterprise CRM Dashboard & Business Operations Platform",
+    subtitle: "CRM and ERP for surgical manufacturing and worldwide export",
     category: "Full-Stack CRM",
     featured: true,
-    tech: ["React.js", "FastAPI", "Python", "PostgreSQL", "Docker", "REST API", "TypeScript", "Tailwind CSS"],
-    description: "Developed and integrated a full-featured enterprise CRM system for Cerahi Industries, featuring real-time order management, invoice tracking, lead management, inventory control, accounting modules, and an interactive analytics dashboard with live business metrics.",
-    metrics: ["Real-time order tracking", "Multi-module ERP integration", "294+ invoices managed"],
+    tech: ["React", "TypeScript", "Vite", "Redux", "Node.js", "Express", "MongoDB", "Bootstrap"],
+    description: "Cerahi makes surgical instruments and ships them across the world. I built the system the factory lives in. An inquiry becomes a lead, a paid invoice opens a production slot, and the order walks from the workshop to DHL, UPS, or FedEx. Invoices print clean, the books stay in double entry, and every change keeps the name of the person who made it.",
+    metrics: ["Lead, invoice, and shipment", "Quarterly production slots", "Double entry accounts", "AfterShip carrier tracking"],
     image: "/cerahi_crm.png",
     demoLink: "",
     githubLink: "https://github.com/AhmadIntern"
@@ -165,7 +198,7 @@ export const PROJECTS = [
     category: "Full-Stack 3D Web App",
     featured: true,
     tech: ["React.js", "Three.js", "Vite", "Tailwind CSS", "REST API", "Doppler Radar", "OpenWeather"],
-    description: "Engineered a real-time 3D weather intelligence platform featuring live interactive Doppler radar, air quality indexing (AQI), 24-hour / 7-day predictive forecasts, astronomical sun/moon cycles, and global multi-city search with fluid animations.",
+    description: "Weather should feel close, not buried. MausamX lets you move through live radar, the air you are breathing, and the week ahead, for almost any city you type.",
     metrics: ["Live Doppler radar & maps", "Real-time 3D Three.js weather", "Global multi-city AQI metrics"],
     image: "/mausam_x_v2.png",
     demoLink: "https://mausam-x.vercel.app/",
@@ -178,7 +211,7 @@ export const PROJECTS = [
     category: "Front-end Web Application",
     featured: false,
     tech: ["Next.js", "Node.js", "TypeScript", "PostgreSQL", "REST API", "Tailwind CSS", "Docker"],
-    description: "Built a precision dental instruments catalog and business platform, listing and showcasing surgical and dental tools with a robust PostgreSQL backend, clean REST API layer, and high-performance server-side rendering.",
+    description: "A dentist should find the right instrument without hunting. I built a clear catalog, with a Postgres backbone and pages that arrive already ready.",
     metrics: ["PostgreSQL indexing", "Fast SSR catalogue", "Production Docker container"],
     image: "/cerahi-dentistry.jpeg",
     demoLink: "https://cerahidentistry.com/",
@@ -191,7 +224,7 @@ export const PROJECTS = [
     category: "Next.js & Cloud Analytics",
     featured: false,
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Redux Toolkit", "Recharts", "GSAP"],
-    description: "Built a high-end, responsive online catalog and business platform for a premium surgical instruments manufacturer, featuring advanced fuzzy search, recharts-driven analytics, and Redux Toolkit state management with fluid micro-interactions.",
+    description: "Surgical tools deserve a catalog that feels as careful as the work. Search, charts, and quiet motion help a buyer find the piece they actually need.",
     metrics: ["1000+ SKU inventory", "Interactive analytics suite", "GSAP fluid micro-interactions"],
     image: "/cerahi_surgical.png",
     demoLink: "https://cerahi.com/",
@@ -204,7 +237,7 @@ export const PROJECTS = [
     category: "Full-Stack Web Utilities",
     featured: false,
     tech: ["React.js", "Tailwind CSS", "Node.js", "MongoDB", "SEO Suite", "GSAP", "Framer Motion"],
-    description: "A comprehensive SEO utilities and web developer tools platform featuring real-time meta tag checkers, speed test tools, lighthouse diagnostic aids, and custom developer workflow automations with an API-integrated Node.js/MongoDB backend.",
+    description: "Developers lose hours to tiny unknowns. ToTheWebPro checks meta tags, speed, and the little diagnostics that tell you why a page feels heavy.",
     metrics: ["Core Web Vitals scoring", "Live Meta analyzer", "Instant API diagnostics"],
     image: "/tothewebpro.png",
     demoLink: "https://tothewebpro.com/",
@@ -217,145 +250,69 @@ export const PROJECTS = [
     category: "E-Commerce",
     featured: false,
     tech: ["React.js", "Tailwind CSS", "Stripe", "Redux Toolkit", "GSAP", "Framer Motion"],
-    description: "Developed a dynamic sportswear and apparel e-commerce showcase platform with Stripe-powered cart workflows, webhook verification, fluid GSAP/Framer Motion animations, and interactive brand storytelling.",
+    description: "Clothes should feel alive on a screen before they ever reach a doorstep. I built the showcase, the cart, and a Stripe checkout that finishes what the story started.",
     metrics: ["Stripe webhook checkout", "Stateful cart architecture", "Fluid 60fps animations"],
     image: "/cerahi_tsg.png",
     demoLink: "https://cerahitsg.com/",
     githubLink: "https://github.com/AhmadFaseeh"
-  },
-  {
-    id: "gofly-travel",
-    title: "GoFly Travel",
-    subtitle: "All-in-One Travel Booking & Discovery Platform",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "ELEMENTOR", "PHP", "MySQL", "Stripe", "REST API", "SEO", "Custom Theme", "WooCommerce"],
-    description: "Developed a full-featured travel booking platform enabling users to search and book Tours, Flights, and Hotels with destination discovery, dynamic package pricing, and a clean mobile-first UI showcasing global destinations.",
-    metrics: ["Multi-category booking engine", "Dynamic tour packages", "Mobile-first responsive UI"],
-    image: "/gofly_travel.png",
-    demoLink: "https://goflytravel.com/",
-  },
-  {
-    id: "digital-marketing-emirates",
-    title: "Digital Marketing Emirates",
-    subtitle: "Top UAE Digital Marketing Agency Platform",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "ELEMENTOR", "PHP", "MySQL", "SEO", "Custom Theme", "REST API"],
-    description: "Built a professional digital marketing agency website for the UAE market, featuring service showcases (SEO, PPC, Social Media), city-based landing pages, a portfolio section, and conversion-optimized lead generation workflows with high Lighthouse scores.",
-    metrics: ["Multi-city landing pages", "Conversion-optimized flows", "95+ Lighthouse score"],
-    image: "/digital_marketing.jpg",
-    demoLink: "https://digitalmarketingemirates.com/",
-  },
-  {
-    id: "prime-swift-uae",
-    title: "Prime Swift UAE",
-    subtitle: "Insulation Contractors UAE — Lead Generation & Services Platform",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "Elementor", "PHP", "MySQL", "SEO", "Custom Theme", "Contact Form 7", "Core Web Vitals"],
-    description: "Built a professional lead-generation website for Prime Swift Insulation Contracting LLC in Dubai UAE, featuring service showcases, an instant quote form, SEO-optimized service pages, and a mobile-first layout designed to convert B2B and B2C insulation clients.",
-    metrics: ["Lead-gen quote form", "SEO-optimized service pages", "Mobile-first UAE market"],
-    image: "/prime_swift_uae.png",
-    demoLink: "https://primeswiftuae.com/",
-    githubLink: ""
-  },
-  {
-    id: "cherry-blossom-festival",
-    title: "National Cherry Blossom Festival",
-    subtitle: "Washington DC's Longest-Running Cultural Festival Platform",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "Elementor", "PHP", "MySQL", "SEO", "Custom Theme", "WooCommerce", "Events Manager"],
-    description: "Developed and maintained the official website for Washington DC's iconic National Cherry Blossom Festival, featuring event listings, Bloom Watch, community programs, sponsor showcases, a store, and multi-page visitor planning guides for an international audience.",
-    metrics: ["Multi-page event platform", "Bloom Watch integration", "International audience reach"],
-    image: "/cherry_blossom.png",
-    demoLink: "https://nationalcherryblossomfestival.org/",
-    githubLink: ""
-  },
-  {
-    id: "luxury-trips",
-    title: "The Luxury Trips",
-    subtitle: "All-in-One Travel Booking & Tour Discovery Platform",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "Elementor", "PHP", "MySQL", "WooCommerce", "REST API", "SEO", "Custom Theme"],
-    description: "Developed a comprehensive travel booking platform featuring Tours, Hotels, Visa, and Experience categories with destination search, custom itinerary builder, WhatsApp support integration, and a mobile-optimized UI for global travel agencies.",
-    metrics: ["Multi-category booking engine", "Custom itinerary builder", "WhatsApp CTA integration"],
-    image: "/luxury_trips.png",
-    demoLink: "https://theluxurytrips.co.uk/",
-    githubLink: ""
-  },
-  {
-    id: "good-flights",
-    title: "Good Flights UK",
-    subtitle: "Cheap Flights Booking Platform — UK Aviation Market",
-    category: "WordPress",
-    featured: false,
-    tech: ["WordPress", "Elementor", "PHP", "MySQL", "SEO", "Custom Theme", "Flights API", "Core Web Vitals"],
-    description: "Built a UK-focused flight booking platform for Good Flights, featuring One Way and Return flight search, holiday packages, transparent pricing, and a trust-building design with 5k+ real traveler reviews — optimized for high conversion in the competitive UK aviation market.",
-    metrics: ["One-way & return search", "5k+ traveler trust signals", "High-conversion UK market"],
-    image: "/good_flights.png",
-    demoLink: "https://goodflights.co.uk/",
-    githubLink: ""
   }
 ];
 
 export const SERVICES = [
   {
     num: "01",
-    title: "Scalable Backend Architecture",
+    title: "Backends that stay calm",
     tagline: "Python (FastAPI), Node.js & NestJS",
-    description: "Engineering resilient, high-throughput microservices and RESTful/GraphQL APIs. Clean architecture with layered services, repository patterns, DTO validations, and sub-50ms query optimization.",
+    description: "I build APIs that stay fast when real people show up. The structure is quiet on purpose, so a new feature does not have to break an old promise.",
     deliverables: ["FastAPI & Express RESTful APIs", "JWT / OAuth2 Secure Authentication", "Database Architecture & Query Profiling", "Stripe / PayPal Payment Workflows"]
   },
   {
     num: "02",
-    title: "AI Engineering & Agentic Workflows",
+    title: "AI that looks before it answers",
     tagline: "LangChain, CrewAI, RAG & LLMs",
-    description: "Building autonomous agentic pipelines, RAG systems over proprietary knowledge bases, vector search retrieval, and custom multi-agent routing using Gemini, OpenAI, and Flowise.",
+    description: "I teach software to look through a company's own knowledge before it answers. The goal is a reply that feels helpful, not a guess dressed up as confidence.",
     deliverables: ["Autonomous Multi-Agent Routing", "RAG & VectorDB Search Engines", "n8n & Flowise Enterprise Automations", "Intelligent Customer Chatbots"]
   },
   {
     num: "03",
-    title: "High-Performance Web & Full-Stack Apps",
+    title: "Web apps people enjoy opening",
     tagline: "React.js, Next.js & TypeScript ",
-    description: "Crafting hyper-fluid, responsive web applications with state-of-the-art UX, Redux state management, 3D WebGL Three.js elements, and buttery smooth GSAP animations.",
+    description: "Screens should feel like they were made for a hand, not a spec sheet. React, Next.js, and a little motion, only where it helps someone find their way.",
     deliverables: ["Next.js SSR / App Router Platforms", "Interactive 3D / WebGL Three.js Experiences", "GSAP Smooth Motion & Micro-interactions", "95+ Lighthouse Score Optimization"]
   },
   {
     num: "04",
-    title: "Dockerization & Cloud DevOps",
+    title: "Shipping without the scare",
     tagline: "Docker, Vercel, Cloudflare & Redis",
-    description: "Containerizing services with multi-stage Dockerfiles and Docker Compose. Configuring reliable deployment pipelines on Vercel and Cloudflare, with Redis in-memory caching for peak load handling.",
+    description: "I pack the app so it behaves the same on my laptop and on the server. Docker, Redis, Vercel, and Cloudflare are how I keep that promise when traffic arrives.",
     deliverables: ["Docker Compose Multi-Container Stacks", "Redis Query Caching & Rate Limiting", "CI/CD Pipeline Configurations", "Vercel & Cloudflare Edge Deployment"]
   }
 ];
 export const TECH_STACK = [
   "Python", "FastAPI", "Docker", "Node.js", "TypeScript", "React", "Next.js", "PostgreSQL",
   "MongoDB", "Redis", "LangChain", "CrewAI", "Gemini API", "OpenAI", "RAG", "Vector DBs",
-  "n8n", "GSAP", "Three.js", "Tailwind CSS", "Stripe", "GraphQL", "NestJS", "Git / GitHub"
+  "n8n", "GSAP", "Three.js", "Tailwind CSS", "Stripe", "GraphQL", "NestJS", "Electron", "i18next", "Git / GitHub"
 ];
 export const RECOGNITIONS = [
   {
     title: "Outstanding Full-Stack & Backend Performance",
     issuer: "IT KUMAIL Engineering Team",
-    date: "2025 – 2026",
-    badge: "VERIFIED EXCELLENCE",
-    note: "Recognized for architecting resilient FastAPI backend services and integrating AI automated agent pipelines."
+    date: "2025 to 2026",
+    badge: "FROM THE TEAM",
+    note: "The team noticed the backends that stayed up, and the AI pieces that actually helped a person finish a task."
   },
   {
     title: "Agentic AI & Workflow Automation Specialist",
     issuer: "Autonomous Systems Project",
     date: "2026",
-    badge: "INNOVATION AWARD",
-    note: "Developed multi-agent routing engines and vector RAG pipelines with LlamaIndex and LangChain."
+    badge: "A QUIET WIN",
+    note: "I built agents that know where to look first, so an answer comes from the right place instead of thin air."
   },
   {
     title: "Top Rated Freelance Delivery",
     issuer: "Upwork International Clients",
     date: "2025",
-    badge: "CLIENT APPRECIATION",
-    note: "Consistently delivered clean, responsive React & Node.js web applications with 100% positive feedback."
+    badge: "FROM CLIENTS",
+    note: "Strangers became repeat notes. They asked for React and Node, and they came back because the work felt looked after."
   }
 ];

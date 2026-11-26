@@ -44,28 +44,29 @@ const Navbar = () => {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24 flex justify-between items-center">
-                <a href="#hero" className="flex items-center gap-3 group cursor-pointer">
-          <div className="w-8 h-8 rounded-lg bg-[#231709] border border-[#4A3525] flex items-center justify-center font-mono text-xs font-bold text-white shadow-sm group-hover:bg-[#A75D2B] transition-colors">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 xl:px-12 flex justify-between items-center gap-3">
+                <a href="#hero" className="flex items-center gap-3 group cursor-pointer min-w-0">
+          <div className="w-8 h-8 shrink-0 rounded-lg bg-[#231709] border border-[#4A3525] flex items-center justify-center font-mono text-xs font-bold text-white shadow-sm group-hover:bg-[#A75D2B] transition-colors">
             AF
           </div>
-          <div className="flex flex-col">
-            <span className="font-mono text-xs font-bold tracking-widest text-[#231709] flex items-center gap-1.5">
-             MUHAMMAD AHMAD FASEEH
+          <div className="flex flex-col min-w-0">
+            <span className="font-mono text-[11px] sm:text-xs font-bold tracking-wide text-[#231709] truncate">
+             <span className="xl:hidden">Ahmad Faseeh</span>
+             <span className="hidden xl:inline">Muhammad Ahmad Faseeh</span>
             </span>
             <span className="font-mono text-[8px] text-[#7D634E] uppercase tracking-widest font-semibold">
               Software Engineer
             </span>
           </div>
         </a>
-        <div className="hidden lg:flex items-center gap-1 bg-white/90 border border-[#DECFC0] rounded-full px-4 py-1.5 backdrop-blur-xl shadow-sm">
+        <div className="hidden lg:flex items-center gap-0.5 bg-white/90 border border-[#DECFC0] rounded-full px-2 py-1.5 backdrop-blur-xl shadow-sm shrink min-w-0">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
               <a 
                 key={link.name} 
                 href={link.href}
-                className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-widest transition-all duration-300 relative ${
+                className={`px-2.5 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all duration-300 relative ${
                   isActive 
                     ? 'text-[#231709] font-bold bg-[#EADBCC] border border-[#B89F88] shadow-sm' 
                     : 'text-[#4A3525] hover:text-[#231709] hover:bg-[#EDE5DC] border border-transparent font-semibold'
@@ -76,7 +77,7 @@ const Navbar = () => {
             );
           })}
         </div>
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
           <a 
             href="/Muhammad_Ahmad_Fasih.pdf" 
             download="Muhammad_Ahmad_Fasih.pdf"
@@ -89,7 +90,7 @@ const Navbar = () => {
         </div>
         <button 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg bg-white border border-[#DECFC0] text-[#231709] focus:outline-none shadow-sm"
+          className="lg:hidden shrink-0 min-h-11 min-w-11 p-2.5 rounded-lg bg-white border border-[#DECFC0] text-[#231709] focus:outline-none shadow-sm flex items-center justify-center"
           aria-label="Toggle Menu"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,10 +104,10 @@ const Navbar = () => {
       </div>
       {mobileMenuOpen && (
         <motion.div 
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="lg:hidden bg-[#F5EFEB]/98 backdrop-blur-2xl border-b border-[#DECFC0] px-6 py-6"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="lg:hidden bg-[#F5EFEB] border-b border-[#DECFC0] px-6 py-5 shadow-md"
         >
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
@@ -114,7 +115,7 @@ const Navbar = () => {
                 key={link.name} 
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-4 rounded-lg text-xs font-mono uppercase tracking-widest text-[#4A3525] hover:text-[#231709] hover:bg-[#EADBCC] transition-colors font-semibold"
+                className="py-3 px-4 rounded-lg text-sm font-mono uppercase tracking-widest text-[#4A3525] hover:text-[#231709] hover:bg-[#EADBCC] transition-colors font-semibold"
               >
                 {link.name}
               </a>

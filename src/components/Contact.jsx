@@ -3,10 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { SectionLabel, BrowserMockup, StitchBadge } from './Common';
 import { PERSONAL_INFO } from '../utils/data';
-import emailjs from '@emailjs/browser';
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_portfolio';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_portfolio';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'user_portfolio';
+
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -30,28 +27,21 @@ const Contact = () => {
     setIsSubmitting(true);
     setError('');
     try {
-      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID !== 'service_portfolio') {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            from_name: formData.name,
-            from_email: formData.email,
-            message: formData.message,
-            reply_to: formData.email,
-          },
-          EMAILJS_PUBLIC_KEY
-        );
-      } else {
-        await new Promise(resolve => setTimeout(resolve, 800));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'Send failed. Please use the email address instead.');
       }
 
       setIsSubmitted(true);
       triggerConfetti();
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
-      console.error('EmailJS error:', err);
-      setError(`Error ${err?.status || ''}: ${err?.text || err?.message || 'Send failed please try direct email'}`);
+      setError(err?.message || 'Send failed. Please use the email address instead.');
     } finally {
       setIsSubmitting(false);
     }
@@ -63,20 +53,22 @@ const Contact = () => {
         <motion.h2
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.8 }}
-          className="font-display font-bold text-[clamp(60px,12vw,180px)] leading-none text-espresso-dark uppercase select-none"
+          className="font-display font-bold text-[clamp(52px,18vw,160px)] leading-[0.9] text-espresso-dark uppercase select-none"
         >
-          LET'S <span className="text-transparent bg-clip-text bg-gradient-to-r from-espresso-dark via-espresso-body to-bronze">BUILD</span>
+          <span className="block">LET'S</span>
+          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-espresso-dark via-espresso-body to-bronze">BUILD</span>
         </motion.h2>
         <p className="text-espresso-body text-sm md:text-base font-sans mt-4 max-w-xl mx-auto font-medium">
-          Have an engineering opening, a high-throughput backend to scale, or an AI agent to build? Let's connect.
+          If something you are building needs a steady pair of hands, write to me. Tell me what hurts, and what you hope it feels like when it is done. I read every note.
         </p>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
 
         <div className="lg:col-span-5 space-y-6">
 
-          <div className="p-8 rounded-2xl bg-sand-card border border-sand-border shadow-sm space-y-6">
+          <div className="p-5 sm:p-8 rounded-2xl bg-sand-card border border-sand-border shadow-sm space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-sand-border">
               <span className="font-mono text-xs uppercase tracking-widest text-espresso-dark font-bold">
                 Direct Channels
@@ -164,10 +156,10 @@ const Contact = () => {
                     ✓
                   </div>
                   <h3 className="font-display font-bold text-3xl text-espresso-dark mb-2 uppercase">
-                    Transmission Received!
+                    I got your note.
                   </h3>
                   <p className="text-espresso-body font-sans text-sm max-w-sm mb-8 leading-relaxed font-medium">
-                    Thank you! Your message has been sent to Muhammad Ahmad Faseeh. I will respond to your inquiry shortly.
+                    Thank you for trusting me with it. I will write back soon.
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
@@ -185,46 +177,58 @@ const Contact = () => {
                   className="p-6 md:p-8"
                 >
                   <div className="mb-6 pb-3 border-b border-sand-border flex items-center justify-between text-[10px] font-mono text-espresso-muted uppercase tracking-widest font-semibold">
-                    <span className="text-bronze font-bold">Lets Connect</span>
+                    <span className="text-bronze font-bold">Write to me</span>
                   </div>
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
+                      <label htmlFor="contact-name" className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
                         Your Full Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
+                        name="name"
+                        autoComplete="name"
                         placeholder="Full Name"
                         required
+                        minLength={2}
+                        maxLength={80}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze rounded-lg px-4 py-2.5 text-xs text-espresso-dark font-mono placeholder-espresso-muted/60 outline-none transition-all font-medium"
+                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze focus:ring-2 focus:ring-bronze/20 rounded-lg px-4 py-3 text-base text-espresso-dark font-sans placeholder-espresso-muted/60 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
+                      <label htmlFor="contact-email" className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
                         Your Email Address *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="Email Address"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze rounded-lg px-4 py-2.5 text-xs text-espresso-dark font-mono placeholder-espresso-muted/60 outline-none transition-all font-medium"
+                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze focus:ring-2 focus:ring-bronze/20 rounded-lg px-4 py-3 text-base text-espresso-dark font-sans placeholder-espresso-muted/60 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
-                        Your Message
+                      <label htmlFor="contact-message" className="block text-[10px] font-mono uppercase tracking-widest text-espresso-muted mb-1.5 font-bold">
+                        Your Message *
                       </label>
                       <textarea
-                        placeholder="Describe your project, role opportunity, or architectural requirements..."
+                        id="contact-message"
+                        name="message"
+                        placeholder="Tell me about the product, the people using it, or the problem that will not leave you alone..."
                         required
-                        rows={4}
+                        minLength={10}
+                        maxLength={4000}
+                        rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze rounded-lg px-4 py-2.5 text-xs text-espresso-dark font-mono placeholder-espresso-muted/60 outline-none resize-none transition-all font-medium"
+                        className="w-full bg-sand-medium/50 border border-sand-border focus:border-bronze focus:ring-2 focus:ring-bronze/20 rounded-lg px-4 py-3 text-base text-espresso-dark font-sans placeholder-espresso-muted/60 outline-none resize-y transition-all"
                       />
                     </div>
                     <button
@@ -233,16 +237,16 @@ const Contact = () => {
                       className="w-full mt-4 py-3 rounded-lg bg-espresso-dark text-sand-badge font-mono text-xs uppercase tracking-widest font-bold hover:bg-bronze hover:text-white transition-all duration-300 shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       {isSubmitting ? (
-                        <span>TRANSMITTING DATA...</span>
+                        <span>Sending...</span>
                       ) : (
                         <>
-                          <span>Transmit Message</span>
+                          <span>Send the note</span>
                           <span>→</span>
                         </>
                       )}
                     </button>
                     {error && (
-                      <p className="text-rose-600 text-[10px] font-mono mt-2 text-center">{error}</p>
+                      <p role="alert" className="text-rose-700 text-xs font-sans mt-2 text-center leading-relaxed">{error}</p>
                     )}
                   </form>
                 </motion.div>

@@ -8,18 +8,18 @@ const WorkJourney = () => {
 
   return (
     <section id="journey" className="section-container relative bg-sand-medium/30">
-      <SectionLabel text="CAREER & EDUCATION // 04" className="mb-8" />
+      <SectionLabel text="THE PATH SO FAR // 04" className="mb-8" />
 
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16">
         <div>
           <h2 className="font-display font-bold text-4xl md:text-6xl text-espresso-dark leading-tight">
-            WORK EXPERIENCE & <br/>
-            <span className="text-bronze">EDUCATION</span>
+            WHERE THE WORK <br/>
+            <span className="text-bronze">TAUGHT ME</span>
           </h2>
         </div>
 
         <div className="flex items-center gap-3">
-          <StitchBadge variant="cyan">PROVEN IMPACT</StitchBadge>
+          <StitchBadge variant="cyan">STILL LEARNING</StitchBadge>
           <StitchBadge variant="default">LAHORE & REMOTE</StitchBadge>
         </div>
       </div>
@@ -33,7 +33,7 @@ const WorkJourney = () => {
               <span className="w-2 h-2 rounded-full bg-bronze" />
               Professional Experience
             </h3>
-            <span className="font-mono text-[10px] text-espresso-muted font-semibold">2025 – PRESENT</span>
+            <span className="font-mono text-[10px] text-espresso-muted font-semibold">2025 to present</span>
           </div>
 
           <div className="space-y-6">
@@ -45,7 +45,7 @@ const WorkJourney = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.28 }}
                   className={`p-6 md:p-8 rounded-2xl bg-sand-card border transition-all duration-300 ${
                     isExpanded 
                       ? 'border-bronze shadow-lg ring-1 ring-bronze/30' 
@@ -67,11 +67,11 @@ const WorkJourney = () => {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                      <span className="px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-widest bg-sand-badge text-espresso-dark font-bold border border-sand-border-dark whitespace-nowrap">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                      <span className="px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-widest bg-sand-badge text-espresso-dark font-bold border border-sand-border-dark">
                         {work.type}
                       </span>
-                      <span className="text-xs font-mono text-espresso-body bg-sand-medium px-3 py-1 rounded-md border border-sand-border font-medium whitespace-nowrap">
+                      <span className="text-xs font-mono text-espresso-body bg-sand-medium px-3 py-1 rounded-md border border-sand-border font-medium">
                         {work.period}
                       </span>
                       <button className="text-bronze font-mono text-xs p-1 font-bold shrink-0">
@@ -132,7 +132,7 @@ const WorkJourney = () => {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 0.28 }}
                 className="p-6 md:p-8 rounded-2xl bg-sand-card border border-sand-border hover:border-bronze shadow-sm transition-all duration-300 relative group"
               >
                 <div className="flex justify-between items-start mb-3">

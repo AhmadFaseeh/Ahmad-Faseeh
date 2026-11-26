@@ -29,15 +29,15 @@ const Skills = () => {
 
   return (
     <section id="skills" className="section-container relative bg-[#F5EFEB]">
-      <SectionLabel text="SKILLS MATRIX // 03" className="mb-8" />
+      <SectionLabel text="WHAT I REACH FOR // 03" className="mb-8" />
 
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
         <div>
           <h2 className="font-display font-bold text-4xl md:text-6xl text-[#231709] leading-tight">
-            TECHNICAL <span className="text-[#A75D2B]">ARSENAL</span>
+            TOOLS I <span className="text-[#A75D2B]">TRUST</span>
           </h2>
           <p className="text-[#4A3525] text-sm md:text-base font-sans mt-3 max-w-2xl font-medium">
-            A comprehensive overview of tools, frameworks, and architectural methodologies applied across production-grade applications.
+            Not a trophy case. These are the tools I pick up when a real person is waiting on the other side of the screen.
           </p>
         </div>
 

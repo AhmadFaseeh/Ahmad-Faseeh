@@ -17,7 +17,7 @@ const About = () => {
 
   return (
     <section id="about" className="section-container relative bg-[#EDE5DC]/40">
-      <SectionLabel text="ENGINEERING PHILOSOPHY // 02" className="mb-8" />
+      <SectionLabel text="WHY I BUILD // 02" className="mb-8" />
       <div className="absolute top-10 right-0 pointer-events-none select-none overflow-hidden text-right opacity-[0.03] z-0">
         <span className="font-display font-bold text-[22vw] leading-none text-[#231709]">
           ARCHITECT
@@ -33,12 +33,12 @@ const About = () => {
             </div>
 
             <h2 className="font-display font-bold text-3xl md:text-5xl text-[#231709] leading-tight mb-6">
-              ENGINEERED FOR <br/>
-              <span className="text-[#A75D2B]">SCALE & SPEED.</span>
+              BUILT TO <br/>
+              <span className="text-[#A75D2B]">BE KIND LATER.</span>
             </h2>
 
             <p className="text-[#4A3525] text-sm md:text-base leading-relaxed mb-10 font-medium">
-              Clean architecture isn't just a pattern it's a commitment to long-term maintainability, sub-second API latencies, and predictable deployments.
+              I still get quiet when a stranger uses something I shipped and it does not break. That feeling is why the structure stays clean.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ const About = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#A75D2B]" />
                 <span className="font-mono text-xs text-[#231709] uppercase tracking-widest font-bold">
-                  Summary & Technical Rationale
+                  A little about me
                 </span>
               </div>
               <StitchBadge variant="cyan">Software Engineer</StitchBadge>
@@ -79,19 +79,19 @@ const About = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#DECFC0] text-xs font-mono">
               <div className="flex items-start gap-2 text-[#4A3525]">
                 <span className="text-[#A75D2B] font-bold">▹</span>
-                <span><strong>FastAPI & Python:</strong> High concurrency, async I/O workflows, Pydantic schemas.</span>
+                <span><strong>Python and FastAPI:</strong> APIs that answer quickly, and stay readable when the team grows.</span>
               </div>
               <div className="flex items-start gap-2 text-[#4A3525]">
                 <span className="text-[#A75D2B] font-bold">▹</span>
-                <span><strong>Docker Containerization:</strong> Standardized multi-stage builds & Cloudflare edge.</span>
+                <span><strong>Docker:</strong> The same app, on my desk and in production. No surprises at deploy time.</span>
               </div>
               <div className="flex items-start gap-2 text-[#4A3525]">
                 <span className="text-[#A75D2B] font-bold">▹</span>
-                <span><strong>React & Next.js:</strong> Component reusability, SSR caching, fluid GSAP animations.</span>
+                <span><strong>React and Next.js:</strong> Screens that feel considered, with motion only where it helps.</span>
               </div>
               <div className="flex items-start gap-2 text-[#4A3525]">
                 <span className="text-[#A75D2B] font-bold">▹</span>
-                <span><strong>AI & Vector Systems:</strong> Agentic orchestration with LangChain, CrewAI & RAG.</span>
+                <span><strong>AI that looks first:</strong> LangChain, CrewAI, and search over a team's own knowledge.</span>
               </div>
             </div>
           </div>
@@ -109,10 +109,10 @@ const About = () => {
             <div className="p-6 text-[#EADBCC] space-y-1.5 leading-relaxed overflow-x-auto">
               <p><span className="text-purple-300">const</span> <span className="text-[#C67D43]">engineerProfile</span> = &#123;</p>
               <p className="pl-4"><span className="text-[#EADBCC]">"name"</span>: <span className="text-emerald-300">"Muhammad Ahmad Faseeh"</span>,</p>
-              <p className="pl-4"><span className="text-[#EADBCC]">"role"</span>: <span className="text-emerald-300">"Software Engineer (Python/FastAPI, Docker, Full-Stack)"</span>,</p>
+              <p className="pl-4"><span className="text-[#EADBCC]">"role"</span>: <span className="text-emerald-300">"Software Engineer. Python, FastAPI, Docker, React."</span>,</p>
               <p className="pl-4"><span className="text-[#EADBCC]">"location"</span>: <span className="text-emerald-300">"{PERSONAL_INFO.location}"</span>,</p>
-              <p className="pl-4"><span className="text-[#EADBCC]">"patterns"</span>: [<span className="text-emerald-300">"Layered Architecture"</span>, <span className="text-emerald-300">"DTOs"</span>, <span className="text-emerald-300">"Repository Pattern"</span>],</p>
-              <p className="pl-4"><span className="text-[#EADBCC]">"status"</span>: <span className="text-emerald-300">"READY_FOR_DEPLOYMENT"</span></p>
+              <p className="pl-4"><span className="text-[#EADBCC]">"care"</span>: [<span className="text-emerald-300">"Clear layers"</span>, <span className="text-emerald-300">"Honest data"</span>, <span className="text-emerald-300">"Code a teammate can read"</span>],</p>
+              <p className="pl-4"><span className="text-[#EADBCC]">"status"</span>: <span className="text-emerald-300">"Here, and glad you stopped by."</span></p>
               <p>&#125;;</p>
             </div>
           </div>

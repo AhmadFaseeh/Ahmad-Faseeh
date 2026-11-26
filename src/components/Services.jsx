@@ -4,15 +4,15 @@ import { SERVICES, TECH_STACK, PERSONAL_INFO } from '../utils/data';
 const Services = () => {
   return (
     <section id="services" className="section-container relative bg-sand-medium/30">
-      <SectionLabel text="ARCHITECTURAL CAPABILITIES // 06" className="mb-8" />
+      <SectionLabel text="HOW I CAN HELP // 06" className="mb-8" />
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16">
         <div>
           <h2 className="font-display font-bold text-4xl md:text-6xl text-[#231709] leading-tight">
-            WHAT I BRING TO <br/>
-            <span className="text-[#A75D2B]">YOUR ENGINEERING TEAM</span>
+            A STEADY PAIR <br/>
+            <span className="text-[#A75D2B]">OF HANDS</span>
           </h2>
           <p className="text-[#4A3525] text-sm md:text-base font-sans mt-3 max-w-xl font-medium">
-            From low-latency FastAPI backend microservices to autonomous AI agents and responsive React frontends.
+            Backends that do not flinch, interfaces people can trust, and deploys that feel the same on Monday as they did on Friday.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -28,7 +28,7 @@ const Services = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.3 }}
               className="p-6 md:p-8 rounded-2xl bg-white border border-[#DECFC0] hover:border-[#A75D2B] shadow-sm hover:shadow-md transition-all duration-300 group"
             >
               <div className="flex items-start justify-between gap-4 mb-3">
@@ -63,18 +63,18 @@ const Services = () => {
             <div className="w-full flex justify-between items-center pb-4 mb-6 border-b border-[#DECFC0] text-[9px] font-mono text-[#7D634E] uppercase tracking-widest font-bold">
               <span className="flex items-center gap-1.5 text-[#231709]">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                SYSTEM BLUEPRINT // ARCH_V2
+                HOW THE WORK FITS TOGETHER
               </span>
               <span>DEV_SPECS</span>
             </div>
             <div className="space-y-4 mb-6 font-mono text-xs">
               <div className="p-4 rounded-xl bg-[#F5EFEB] border border-[#DECFC0]">
                 <div className="flex justify-between items-center text-[10px] uppercase text-[#7D634E] mb-1 font-semibold">
-                  <span>Backend Architecture</span>
+                  <span>The backend</span>
                   <span className="text-[#A75D2B] font-bold">P99 &lt; 45ms</span>
                 </div>
                 <p className="text-[#231709] font-bold">FastAPI · Node.js · Microservices</p>
-                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Layered Services, DTOs, Repository Pattern & PostgreSQL indexing.</p>
+                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Clear layers, honest data, and Postgres that does not make people wait.</p>
               </div>
               <div className="p-4 rounded-xl bg-[#F5EFEB] border border-[#DECFC0]">
                 <div className="flex justify-between items-center text-[10px] uppercase text-[#7D634E] mb-1 font-semibold">
@@ -82,7 +82,7 @@ const Services = () => {
                   <span className="text-emerald-800 font-bold">Autonomous</span>
                 </div>
                 <p className="text-[#231709] font-bold">LangChain · CrewAI · Vector DBs</p>
-                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Multi-agent routing engines, semantic search, and Flowise pipelines.</p>
+                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Agents that look through your own knowledge before they speak.</p>
               </div>
               <div className="p-4 rounded-xl bg-[#F5EFEB] border border-[#DECFC0]">
                 <div className="flex justify-between items-center text-[10px] uppercase text-[#7D634E] mb-1 font-semibold">
@@ -90,7 +90,7 @@ const Services = () => {
                   <span className="text-[#A75D2B] font-bold">99.9% Uptime</span>
                 </div>
                 <p className="text-[#231709] font-bold">Docker · Redis · Cloudflare · Vercel</p>
-                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Standardized multi-stage container builds and edge caching.</p>
+                <p className="text-[#5C4433] text-[10px] mt-1 font-sans">Packed once, shipped calmly, cached where the wait used to live.</p>
               </div>
             </div>
             <div className="w-full pt-4 border-t border-[#DECFC0] flex flex-wrap justify-center gap-2 text-[9px] font-mono">
@@ -100,15 +100,15 @@ const Services = () => {
               <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 font-semibold border border-emerald-300">React / Next.js</span>
             </div>
             <p className="text-[10px] font-mono text-[#7D634E] text-center mt-4 font-semibold">
-              Ready for high-throughput production deployment.
+              If the product matters to someone, I want to be careful with it.
             </p>
           </div>
         </div>
       </div>
-      <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white py-8 overflow-hidden border-y border-[#DECFC0] shadow-sm">
+      <div className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-white py-6 sm:py-8 border-y border-[#DECFC0] shadow-sm">
         <div className="flex animate-marquee whitespace-nowrap">
           {[...TECH_STACK, ...TECH_STACK, ...TECH_STACK].map((tech, i) => (
-            <span key={i} className="text-xl md:text-2xl font-mono uppercase tracking-ultra-wide text-[#7D634E] mx-8 flex items-center gap-4 hover:text-[#231709] transition-colors cursor-default font-bold">
+            <span key={i} className="text-base sm:text-xl md:text-2xl font-mono uppercase tracking-widest sm:tracking-ultra-wide text-[#7D634E] mx-4 sm:mx-8 flex items-center gap-4 hover:text-[#231709] transition-colors cursor-default font-bold">
               <span>{tech}</span>
               <span className="text-[#A75D2B] text-xs opacity-80">◈</span>
             </span>

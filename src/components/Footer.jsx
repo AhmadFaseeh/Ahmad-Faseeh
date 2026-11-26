@@ -6,17 +6,17 @@ const Footer = () => {
   };
   return (
     <footer className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24 py-12 border-t border-sand-border relative bg-sand-light">
-      <div className="flex items-center justify-between gap-4 pb-6 border-b border-sand-border/60">
-        <div className="flex items-center gap-3">
+      <div className="flex items-start sm:items-center justify-between gap-3 pb-6 border-b border-sand-border/60">
+        <div className="flex items-center gap-3 min-w-0">
           <div className="w-8 h-8 shrink-0 rounded-lg bg-espresso-dark border border-espresso-body flex items-center justify-center font-mono text-xs font-bold text-sand-badge shadow-sm">
             AF
           </div>
-          <div>
+          <div className="min-w-0">
             <span className="font-mono text-sm font-bold text-espresso-dark block leading-tight">
               {PERSONAL_INFO.name}
             </span>
-            <span className="font-mono text-[9px] text-espresso-muted uppercase tracking-wider font-semibold">
-              Software Engineer · Python · Docker · React
+            <span className="font-mono text-[9px] text-espresso-muted uppercase tracking-wider font-semibold block leading-snug">
+              Software engineer in Lahore. Still building with care.
             </span>
           </div>
         </div>
@@ -31,13 +31,21 @@ const Footer = () => {
         </button>
       </div>
       <div className="py-6 flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-espresso-body font-semibold">
-        {['Hero', 'About', 'Skills', 'Journey', 'Projects', 'Services', 'Contact'].map((link) => (
+        {[
+          ['Home', '#hero'],
+          ['About', '#about'],
+          ['Skills', '#skills'],
+          ['Experience', '#journey'],
+          ['Projects', '#projects'],
+          ['Services', '#services'],
+          ['Contact', '#contact'],
+        ].map(([label, href]) => (
           <a
-            key={link}
-            href={`#${link.toLowerCase()}`}
+            key={href}
+            href={href}
             className="hover:text-bronze transition-colors py-0.5"
           >
-            {link}
+            {label}
           </a>
         ))}
       </div>

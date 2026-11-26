@@ -1,6 +1,16 @@
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionLabel, BrowserMockup, StitchBadge } from './Common';
 import { PROJECTS } from '../utils/data';
+
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'featured', label: 'Featured' },
+  { id: 'web', label: 'Web & Product' },
+  { id: 'desktop', label: 'Desktop' },
+];
+
+const laneOf = (project) => project.lane || 'web';
 
 const ProjectCard = ({ project, index }) => {
   return (
@@ -8,7 +18,7 @@ const ProjectCard = ({ project, index }) => {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      viewport={{ once: true }}
+      viewport={{ once: false, amount: 0.25 }}
       className="group"
     >
       <div className="bg-sand-card border border-sand-border rounded-2xl overflow-hidden transition-all duration-400 hover:border-bronze hover:-translate-y-2 hover:shadow-xl flex flex-col h-full shadow-sm">
@@ -45,26 +55,25 @@ const ProjectCard = ({ project, index }) => {
               </span>
             </div>
 
-            {/* Featured Badge */}
-            {project.featured && (
-              <div className="absolute top-3 right-3 z-20">
-                <span className="px-2.5 py-1 rounded bg-espresso-dark text-sand-badge font-mono text-[9px] font-bold uppercase tracking-widest shadow-md">
-                  FEATURED ARCHITECTURE
-                </span>
-              </div>
-            )}
-          </BrowserMockup>
+            </BrowserMockup>
         </div>
         
         {/* Project Details */}
         <div className="p-4 sm:p-6 md:p-8 flex-1 flex flex-col justify-between bg-sand-card">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-bronze font-bold leading-tight">
-                {project.category}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-bronze font-bold leading-tight">
+                  {project.category}
+                </span>
+                {project.featured && (
+                  <span className="shrink-0 px-2 py-0.5 rounded bg-espresso-dark text-sand-badge font-mono text-[8px] font-bold uppercase tracking-widest">
+                    Featured
+                  </span>
+                )}
+              </div>
               <span className="text-[9px] font-mono text-espresso-muted font-semibold shrink-0">
-                PROJ_{String(index + 1).padStart(2, '0')}
+                {project.period || `PROJ_${String(index + 1).padStart(2, '0')}`}
               </span>
             </div>
 
@@ -78,7 +87,7 @@ const ProjectCard = ({ project, index }) => {
 
             {/* Metrics Chips */}
             {project.metrics && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-4">
+              <div className="flex flex-wrap gap-1.5 mb-4">
                 {project.metrics.map((metric, mIdx) => (
                   <div key={mIdx} className="px-2.5 py-1 rounded bg-sand-medium/60 border border-sand-border text-[9px] font-mono text-espresso-body flex items-center gap-1.5 font-medium">
                     <span className="text-bronze font-bold">✓</span>
@@ -114,7 +123,9 @@ const ProjectCard = ({ project, index }) => {
               ) : (
                 <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-espresso-muted flex items-center gap-1">
                   <span className="text-bronze">◈</span>
-                  <span>{project.category.includes('WordPress') ? 'WordPress Build' : 'Backend Core / SaaS'}</span>
+                  <span>
+                    {project.statusLabel || 'A private build'}
+                  </span>
                 </span>
               )}
             </div>
@@ -139,31 +150,59 @@ const ProjectCard = ({ project, index }) => {
 };
 
 const Projects = () => {
+  const [filter, setFilter] = useState('all');
+  const visible = useMemo(() => {
+    return PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => {
+      if (filter === 'featured') return project.featured;
+      if (filter === 'all') return true;
+      return laneOf(project) === filter;
+    });
+  }, [filter]);
+
   return (
     <section id="projects" className="section-container relative bg-sand-light">
-      <SectionLabel text="FEATURED PROJECTS // 05" className="mb-8" />
+      <SectionLabel text="SELECTED WORK // 05" className="mb-8" />
       
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-8">
         <div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-6xl text-espresso-dark leading-tight">
-            ENGINEERED <span className="text-bronze">SYSTEMS</span> &<br/>
-            PRODUCTION PLATFORMS
+            WORK THAT <span className="text-bronze">STAYED</span><br/>
+            WITH ME
           </h2>
           <p className="text-espresso-body text-xs sm:text-sm md:text-base font-sans mt-3 max-w-xl font-medium">
-            Selected SaaS systems, CRM platforms, WordPress builds, catalog architectures, API engines, and e-commerce applications built for performance.
+            Video homes, a park kiosk, catalogs, and the systems a team opens every morning. I stay until it feels right for the person using it.
           </p>
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
-          <StitchBadge variant="cyan">12 PRODUCTION SHIPPED</StitchBadge>
-          <StitchBadge variant="dashed">CLEAN CODEBASE</StitchBadge>
+          <StitchBadge variant="cyan">{String(PROJECTS.length).padStart(2, '0')} SHIPPED WITH CARE</StitchBadge>
+          <StitchBadge variant="dashed">MADE TO LAST</StitchBadge>
         </div>
       </div>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 gap-6 md:gap-8">
-        {PROJECTS.map((project, i) => (
-          <ProjectCard key={project.id || i} project={project} index={i} />
+      <div className="flex flex-wrap gap-2 mb-10">
+        {FILTERS.map((item) => {
+          const active = filter === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setFilter(item.id)}
+              className={`px-4 py-2 rounded-lg text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-all duration-300 ${
+                active
+                  ? 'bg-espresso-dark text-white font-bold shadow-md'
+                  : 'bg-sand-card text-espresso-body border border-sand-border hover:border-bronze font-semibold'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        {visible.map(({ project, index }) => (
+          <ProjectCard key={project.id || index} project={project} index={index} />
         ))}
       </div>
     </section>

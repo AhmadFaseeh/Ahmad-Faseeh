@@ -8,7 +8,7 @@ import Services from './components/Services';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { CustomCursor, Divider } from './components/Common';
+import { CustomCursor, Divider, ScrollFade } from './components/Common';
 
 function App() {
   return (
@@ -27,24 +27,24 @@ function App() {
       <Navbar />
       
       <main className="relative z-10">
-        <Hero />
+        <ScrollFade y={18}><Hero /></ScrollFade>
         <Divider />
-        <About />
+        <ScrollFade><About /></ScrollFade>
         <Divider />
-        <Skills />
+        <ScrollFade><Skills /></ScrollFade>
         <Divider />
-        <WorkJourney />
+        <ScrollFade><WorkJourney /></ScrollFade>
         <Divider />
-        <Projects />
+        <ScrollFade><Projects /></ScrollFade>
         <Divider />
-        <Services />
+        <ScrollFade><Services /></ScrollFade>
         <Divider />
-        <Testimonials />
+        <ScrollFade><Testimonials /></ScrollFade>
         <Divider />
-        <Contact />
+        <ScrollFade><Contact /></ScrollFade>
       </main>
 
-      <Footer />
+      <ScrollFade y={16}><Footer /></ScrollFade>
     </div>
   );
 }

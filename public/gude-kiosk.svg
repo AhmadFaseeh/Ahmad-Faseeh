@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#EDE5DC"/>
+  <rect x="390" y="36" width="420" height="678" rx="36" fill="#231709"/>
+  <rect x="414" y="64" width="372" height="560" rx="18" fill="#F5EFEB"/>
+  <rect x="438" y="88" width="324" height="36" rx="8" fill="#EADBCC"/>
+  <text x="600" y="112" text-anchor="middle" fill="#231709" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2">GUDE LANDFILL PARK</text>
+  <rect x="438" y="144" width="324" height="180" rx="14" fill="#231709"/>
+  <polygon points="575,204 575,264 628,234" fill="#EADBCC"/>
+  <text x="600" y="300" text-anchor="middle" fill="#B89F88" font-family="IBM Plex Mono, monospace" font-size="11">LOCAL VIDEO</text>
+  <rect x="438" y="344" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#DECFC0"/>
+  <rect x="550" y="344" width="100" height="72" rx="12" fill="#A75D2B"/>
+  <rect x="662" y="344" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#DECFC0"/>
+  <text x="488" y="386" text-anchor="middle" fill="#231709" font-family="Oswald, sans-serif" font-size="18">EN</text>
+  <text x="600" y="386" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="18">ES</text>
+  <text x="712" y="386" text-anchor="middle" fill="#231709" font-family="Oswald, sans-serif" font-size="18">ZH</text>
+  <rect x="438" y="436" width="324" height="64" rx="12" fill="#EDE5DC"/>
+  <text x="600" y="474" text-anchor="middle" fill="#4A3525" font-family="Raleway, sans-serif" font-size="16">Swipe to browse exhibits</text>
+  <rect x="438" y="518" width="156" height="78" rx="12" fill="#FFFFFF" stroke="#DECFC0"/>
+  <rect x="606" y="518" width="156" height="78" rx="12" fill="#FFFFFF" stroke="#DECFC0"/>
+  <text x="516" y="552" text-anchor="middle" fill="#7D634E" font-family="IBM Plex Mono, monospace" font-size="11">OFFLINE</text>
+  <text x="516" y="574" text-anchor="middle" fill="#231709" font-family="Oswald, sans-serif" font-size="16">READY</text>
+  <text x="684" y="552" text-anchor="middle" fill="#7D634E" font-family="IBM Plex Mono, monospace" font-size="11">RECOVERY</text>
+  <text x="684" y="574" text-anchor="middle" fill="#231709" font-family="Oswald, sans-serif" font-size="16">AUTO</text>
+  <rect x="548" y="646" width="104" height="12" rx="6" fill="#4A3525"/>
+  <text x="600" y="700" text-anchor="middle" fill="#B89F88" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="3">WINDOWS KIOSK</text>
+</svg>
