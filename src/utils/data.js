@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
   bio: "I build software in Lahore, mostly with Python, FastAPI, Docker, and React. I like code that a teammate can open six months later and still understand. The part that stays with me is smaller than the stack: someone uses what I made, and it feels steady in their hands.",
   stats: [
     { value: "02+", label: "Years Experience", numeric: 2 },
-    { value: "08+", label: "Production Projects", numeric: 8 },
+    { value: "10+", label: "Production Projects", numeric: 10 },
     { value: "25+", label: "Technologies Mastered", numeric: 25 },
     { value: "99.9%", label: "Clean Architecture", numeric: 99.9 }
   ],
@@ -131,7 +131,7 @@ export const EDUCATION = [
   {
     degree: "Bachelor of Science in Software Engineering",
     institution: "PMAS Arid Agriculture University",
-    location: "Lahore, Punjab",
+    location: "Rawalpindi, Punjab",
     period: "Oct 2023 to Present",
     status: "In Progress",
     description: "Still a student, still hungry. Architecture, distributed systems, data structures, and databases are the classes. Building real products is how they settle in."
@@ -147,6 +147,34 @@ export const EDUCATION = [
 ];
 
 export const PROJECTS = [
+  {
+    id: "seclens-ai",
+    title: "SecLens AI",
+    subtitle: "Web HTTP/API Traffic & HAR Security Analyzer",
+    category: "AppSec · AI Security",
+    period: "Dec 2026",
+    featured: true,
+    tech: ["Next.js", "TypeScript", "Zod", "Gemini API", "node:sqlite", "Tailwind CSS", "Vitest"],
+    description: "Inspect HTTP traffic captures, cURL commands, or live endpoints without leaking credentials to an LLM. SecLens pairs deterministic OWASP checks with secret redaction, scan diffing, and copy-ready remediation patches across three open-design themes.",
+    metrics: ["OWASP passive rules", "cURL & SSRF-safe probe", "Scan diff & JWT decode", "12 Vitest suites"],
+    image: "/seclens-ai.svg",
+    demoLink: "https://seclens-ai.vercel.app/",
+    githubLink: "https://github.com/AhmadFaseeh/seclens-ai"
+  },
+  {
+    id: "citeeval-rag",
+    title: "CiteEval RAG",
+    subtitle: "Corrective Hybrid RAG & Evaluation Platform",
+    category: "AI Systems · RAG",
+    period: "Dec 2026",
+    featured: true,
+    tech: ["Next.js", "TypeScript", "unpdf", "Gemini API", "BM25 + RRF", "pgvector", "Redis", "Vitest"],
+    description: "Built a verifiable RAG system that checks exact PDF pages before it answers. Combines query rewriting, hybrid vector and BM25 retrieval, two-stage reranking, and an automated Eval Matrix tracking Recall@K and p95 latency.",
+    metrics: ["PDF page citations", "Hybrid RRF + Rerank", "Automated Eval Matrix", "12 Vitest suites"],
+    image: "/citeeval-rag.svg",
+    demoLink: "https://citeeval-rag.vercel.app/",
+    githubLink: "https://github.com/AhmadFaseeh/citeeval-rag"
+  },
   {
     id: "usda-video",
     title: "USDA Video Platform",

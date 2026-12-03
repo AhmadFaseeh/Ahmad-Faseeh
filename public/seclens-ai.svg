@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#070B12"/>
+  <rect x="44" y="44" width="1112" height="662" rx="10" fill="#0E1420" stroke="#233044" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="58" rx="4" fill="#151E2E" stroke="#233044"/>
+  <rect x="96" y="93" width="136" height="24" rx="4" fill="#10B981"/>
+  <text x="164" y="110" text-anchor="middle" fill="#03150E" font-family="monospace" font-size="13" font-weight="bold">SECLENS AI</text>
+  <text x="600" y="111" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="15" letter-spacing="2">HTTP / HAR SECURITY WORKBENCH</text>
+  <rect x="980" y="91" width="124" height="28" rx="4" fill="#6366F1"/>
+  <text x="1042" y="109" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="bold">AI PATCH</text>
+
+  <!-- Summary Strip -->
+  <rect x="76" y="154" width="246" height="82" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="98" y="182" fill="#94A3B8" font-family="monospace" font-size="12">SECURITY SCORE</text>
+  <text x="98" y="218" fill="#10B981" font-family="sans-serif" font-size="30" font-weight="bold">84 / 100</text>
+
+  <rect x="342" y="154" width="246" height="82" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="364" y="182" fill="#94A3B8" font-family="monospace" font-size="12">REQUESTS</text>
+  <text x="364" y="218" fill="#38BDF8" font-family="sans-serif" font-size="30" font-weight="bold">14 HAR</text>
+
+  <rect x="608" y="154" width="246" height="82" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="630" y="182" fill="#94A3B8" font-family="monospace" font-size="12">CRITICAL / HIGH</text>
+  <text x="630" y="218" fill="#EF4444" font-family="sans-serif" font-size="30" font-weight="bold">2 FOUND</text>
+
+  <rect x="874" y="154" width="250" height="82" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="896" y="182" fill="#94A3B8" font-family="monospace" font-size="12">SCAN DIFF</text>
+  <text x="896" y="218" fill="#F59E0B" font-family="sans-serif" font-size="30" font-weight="bold">+18 PTS</text>
+
+  <!-- 3-Pane Split -->
+  <rect x="76" y="256" width="290" height="418" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="96" y="286" fill="#94A3B8" font-family="monospace" font-size="12" letter-spacing="1">TRAFFIC CAPTURE</text>
+  <rect x="96" y="306" width="250" height="64" rx="4" fill="#151E2E" stroke="#38BDF8"/>
+  <text x="112" y="330" fill="#10B981" font-family="monospace" font-size="12" font-weight="bold">POST /v1/auth/login</text>
+  <text x="112" y="354" fill="#94A3B8" font-family="monospace" font-size="11">200 · 142ms · 5 issues</text>
+  <rect x="96" y="384" width="250" height="64" rx="4" fill="#0E1420" stroke="#233044"/>
+  <text x="112" y="408" fill="#38BDF8" font-family="monospace" font-size="12">GET /api/profile</text>
+  <text x="112" y="432" fill="#94A3B8" font-family="monospace" font-size="11">200 · 61ms · 2 issues</text>
+  <rect x="96" y="462" width="250" height="64" rx="4" fill="#0E1420" stroke="#233044"/>
+  <text x="112" y="486" fill="#38BDF8" font-family="monospace" font-size="12">GET /api/health</text>
+  <text x="112" y="510" fill="#10B981" font-family="monospace" font-size="11">200 · 28ms · hardened</text>
+
+  <!-- Center Pane -->
+  <rect x="386" y="256" width="380" height="418" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="406" y="286" fill="#38BDF8" font-family="monospace" font-size="12">HEADERS · COOKIES · BODY · JWT</text>
+  <rect x="406" y="306" width="340" height="42" rx="4" fill="#0E1420" stroke="#233044"/>
+  <text x="420" y="331" fill="#F1F5F9" font-family="monospace" font-size="12">Access-Control-Allow-Origin: *</text>
+  <rect x="406" y="360" width="340" height="42" rx="4" fill="#0E1420" stroke="#233044"/>
+  <text x="420" y="385" fill="#F1F5F9" font-family="monospace" font-size="12">Set-Cookie: sid=... (no HttpOnly)</text>
+  <rect x="406" y="414" width="340" height="42" rx="4" fill="#0E1420" stroke="#233044"/>
+  <text x="420" y="439" fill="#F1F5F9" font-family="monospace" font-size="12">JWT Header: {"alg":"none"}</text>
+  <rect x="406" y="476" width="340" height="174" rx="4" fill="#0E1420" stroke="#10B981"/>
+  <text x="422" y="504" fill="#10B981" font-family="monospace" font-size="12" font-weight="bold">GEMINI REMEDIATION DIFF</text>
+  <text x="422" y="534" fill="#E2E8F0" font-family="monospace" font-size="11">headers.set("Vary", "Origin");</text>
+  <text x="422" y="558" fill="#E2E8F0" font-family="monospace" font-size="11">httpOnly: true, secure: true,</text>
+  <text x="422" y="582" fill="#E2E8F0" font-family="monospace" font-size="11">sameSite: "lax"</text>
+
+  <!-- Right Pane -->
+  <rect x="786" y="256" width="338" height="418" rx="4" fill="#070B12" stroke="#233044"/>
+  <text x="806" y="286" fill="#F97316" font-family="monospace" font-size="12" letter-spacing="1">OWASP FINDINGS</text>
+  <rect x="806" y="306" width="298" height="92" rx="4" fill="#151E2E" stroke="#EF4444"/>
+  <text x="822" y="334" fill="#EF4444" font-family="monospace" font-size="11" font-weight="bold">CRITICAL · CORS-001</text>
+  <text x="822" y="358" fill="#F1F5F9" font-family="sans-serif" font-size="14" font-weight="bold">Wildcard + Allow-Credentials</text>
+  <text x="822" y="382" fill="#94A3B8" font-family="monospace" font-size="11">Redacted before AI prompt</text>
+
+  <rect x="806" y="414" width="298" height="92" rx="4" fill="#0E1420" stroke="#F97316"/>
+  <text x="822" y="442" fill="#F97316" font-family="monospace" font-size="11" font-weight="bold">HIGH · JWT-001</text>
+  <text x="822" y="466" fill="#F1F5F9" font-family="sans-serif" font-size="14" font-weight="bold">Unsigned JWT (alg=none)</text>
+  <text x="822" y="490" fill="#94A3B8" font-family="monospace" font-size="11">Pin RS256 / EdDSA verifier</text>
+
+  <rect x="806" y="522" width="298" height="92" rx="4" fill="#0E1420" stroke="#F59E0B"/>
+  <text x="822" y="550" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="bold">MEDIUM · HDR-002</text>
+  <text x="822" y="574" fill="#F1F5F9" font-family="sans-serif" font-size="14" font-weight="bold">Missing CSP Header</text>
+  <text x="822" y="598" fill="#94A3B8" font-family="monospace" font-size="11">12 Vitest suites passing</text>
+</svg>
