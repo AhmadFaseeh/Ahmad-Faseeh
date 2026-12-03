@@ -79,7 +79,7 @@ const Hero = () => {
               transition={{ duration: 0.9, delay: 0.2 }}
               className="relative w-full max-w-md mx-auto"
             >
-              <div className="relative bg-white border border-[#DECFC0] rounded-2xl p-4 shadow-xl backdrop-blur-xl">
+              <div className="relative bg-white border border-[#DECFC0] rounded-2xl p-4 shadow-xl">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#DECFC0] text-[9px] font-mono text-[#7D634E] uppercase tracking-widest font-bold">
                   <span className="flex items-center gap-1.5 text-[#231709]">
                     OPEN TO GOOD WORK

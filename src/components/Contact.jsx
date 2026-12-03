@@ -51,10 +51,10 @@ const Contact = () => {
       <SectionLabel text="GET IN TOUCH // 08" className="mb-8" />
       <div className="text-center mb-16 relative">
         <motion.h2
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.4 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
           className="font-display font-bold text-[clamp(52px,18vw,160px)] leading-[0.9] text-espresso-dark uppercase select-none"
         >
           <span className="block">LET'S</span>

@@ -4,10 +4,10 @@ import { RECOGNITIONS } from '../utils/data';
 
 const RecognitionCard = ({ title, issuer, date, badge, note, index }) => (
   <motion.div
-    initial={{ opacity: 0, scale: 0.95 }}
+    initial={{ opacity: 0, scale: 0.97 }}
     whileInView={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 0.5, delay: index * 0.1 }}
-    viewport={{ once: false, amount: 0.35 }}
+    transition={{ duration: 0.45, delay: Math.min(index, 3) * 0.07 }}
+    viewport={{ once: true, amount: 0.15 }}
     className="p-8 rounded-2xl bg-sand-card border border-sand-border hover:border-bronze shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
   >
     <div className="absolute -top-12 -right-12 w-24 h-24 bg-amber-200/40 rounded-full blur-xl group-hover:bg-amber-300/50 transition-all" />

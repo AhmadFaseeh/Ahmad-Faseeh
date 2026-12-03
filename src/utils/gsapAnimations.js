@@ -44,10 +44,10 @@ export const initMagneticHover = (element, strength = 0.3) => {
 /**
  * Animate numbers counting up on scroll
  */
-export const animateCounter = (element, targetValue, duration = 2) => {
-  if (!element) return;
+export const animateCounter = (element, targetValue, duration = 1.6) => {
+  if (!element) return null;
   const obj = { val: 0 };
-  gsap.to(obj, {
+  return gsap.to(obj, {
     val: targetValue,
     duration,
     ease: 'power3.out',

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { SectionLabel, StitchBadge } from './Common';
-import { SERVICES, TECH_STACK, PERSONAL_INFO } from '../utils/data';
+import { SERVICES, TECH_STACK } from '../utils/data';
 const Services = () => {
   return (
     <section id="services" className="section-container relative bg-sand-medium/30">
@@ -25,10 +25,10 @@ const Services = () => {
           {SERVICES.map((service, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: Math.min(index, 3) * 0.07 }}
+              viewport={{ once: true, amount: 0.15 }}
               className="p-6 md:p-8 rounded-2xl bg-white border border-[#DECFC0] hover:border-[#A75D2B] shadow-sm hover:shadow-md transition-all duration-300 group"
             >
               <div className="flex items-start justify-between gap-4 mb-3">

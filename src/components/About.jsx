@@ -1,22 +1,26 @@
 import { useEffect, useRef } from 'react';
 import { SectionLabel, StitchBadge } from './Common';
 import { PERSONAL_INFO } from '../utils/data';
-import { animateCounter } from '../utils/gsapAnimations';
+import { animateCounter, gsap } from '../utils/gsapAnimations';
 
 const About = () => {
+  const sectionRef = useRef(null);
   const statRefs = useRef([]);
 
   useEffect(() => {
-    statRefs.current.forEach((el, index) => {
-      if (el) {
-        const numeric = PERSONAL_INFO.stats[index]?.numeric || 0;
-        animateCounter(el, numeric, 1.8);
-      }
-    });
+    const ctx = gsap.context(() => {
+      statRefs.current.forEach((el, index) => {
+        if (el) {
+          const numeric = PERSONAL_INFO.stats[index]?.numeric || 0;
+          animateCounter(el, numeric, 1.6);
+        }
+      });
+    }, sectionRef);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="about" className="section-container relative bg-[#EDE5DC]/40">
+    <section ref={sectionRef} id="about" className="section-container relative bg-[#EDE5DC]/40">
       <SectionLabel text="WHY I BUILD // 02" className="mb-8" />
       <div className="absolute top-10 right-0 pointer-events-none select-none overflow-hidden text-right opacity-[0.03] z-0">
         <span className="font-display font-bold text-[22vw] leading-none text-[#231709]">
@@ -46,7 +50,7 @@ const About = () => {
             {PERSONAL_INFO.stats.map((stat, i) => (
               <div 
                 key={i} 
-                className="p-5 rounded-xl bg-white border border-[#DECFC0] backdrop-blur-md relative group hover:border-[#A75D2B] hover:shadow-md transition-all shadow-sm"
+                className="p-5 rounded-xl bg-white border border-[#DECFC0] relative group hover:border-[#A75D2B] hover:shadow-md transition-all shadow-sm"
               >
                 <div className="flex items-baseline gap-1 text-3xl md:text-4xl font-display font-bold text-[#231709] mb-1">
                   <span ref={el => statRefs.current[i] = el}>{stat.numeric}</span>
@@ -61,7 +65,7 @@ const About = () => {
           </div>
         </div>
         <div className="lg:col-span-7 space-y-8">
-          <div className="p-8 rounded-2xl bg-white border border-[#DECFC0] shadow-sm backdrop-blur-xl relative">
+          <div className="p-8 rounded-2xl bg-white border border-[#DECFC0] shadow-sm relative">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#DECFC0]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#A75D2B]" />

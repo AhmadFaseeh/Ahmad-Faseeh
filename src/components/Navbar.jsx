@@ -40,7 +40,7 @@ const Navbar = () => {
       transition={{ duration: 0.8, ease: "easeOut" }}
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#F5EFEB]/95 backdrop-blur-2xl border-b border-[#DECFC0] py-3 shadow-[0_4px_20px_-5px_rgba(35,23,9,0.08)]' 
+          ? 'bg-[#F5EFEB]/95 backdrop-blur-md border-b border-[#DECFC0] py-3 shadow-[0_4px_20px_-5px_rgba(35,23,9,0.08)]' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -59,7 +59,7 @@ const Navbar = () => {
             </span>
           </div>
         </a>
-        <div className="hidden lg:flex items-center gap-0.5 bg-white/90 border border-[#DECFC0] rounded-full px-2 py-1.5 backdrop-blur-xl shadow-sm shrink min-w-0">
+        <div className="hidden lg:flex items-center gap-0.5 bg-white/95 border border-[#DECFC0] rounded-full px-2 py-1.5 shadow-sm shrink min-w-0">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (

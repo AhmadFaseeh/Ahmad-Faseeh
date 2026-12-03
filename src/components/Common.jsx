@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-export const ScrollFade = ({ children, className = '', y = 28, delay = 0 }) => {
+export const ScrollFade = ({ children, className = '', y = 18, delay = 0 }) => {
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   return (
@@ -9,8 +9,8 @@ export const ScrollFade = ({ children, className = '', y = 28, delay = 0 }) => {
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 'some', margin: '-40px 0px -40px 0px' }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+      viewport={{ once: true, amount: 0.08, margin: '0px 0px -32px 0px' }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>
@@ -44,52 +44,79 @@ export const Divider = () => (
   </div>
 );
 export const CustomCursor = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef(null);
+  const circleRef = useRef(null);
+
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
-      const target = e.target;
-      if (target) {
-        const isClickable = 
-          target.tagName === 'A' || 
-          target.tagName === 'BUTTON' || 
-          target.closest('a') || 
-          target.closest('button') ||
-          window.getComputedStyle(target).cursor === 'pointer';
-        setIsPointer(isClickable);
-      }
+    const finePointer = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
+    if (!finePointer) return undefined;
+
+    let x = -100;
+    let y = -100;
+    let pointer = false;
+    let visible = false;
+    let rafId = 0;
+
+    const renderCursor = () => {
+      rafId = 0;
+      const dot = dotRef.current;
+      const circle = circleRef.current;
+      if (!dot || !circle) return;
+
+      const opacity = visible ? '1' : '0';
+      const scale = pointer ? 1.5 : 1;
+      const circleScale = pointer ? 1.6 : 1;
+
+      dot.style.opacity = opacity;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      circle.style.opacity = opacity;
+      circle.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${circleScale})`;
+      circle.style.borderColor = pointer ? '#A75D2B' : 'rgba(167, 93, 43, 0.4)';
+      circle.style.backgroundColor = pointer ? 'rgba(167, 93, 43, 0.08)' : 'transparent';
     };
-    const handleMouseLeave = () => setIsVisible(false);
-    window.addEventListener('mousemove', handleMouseMove);
+
+    const scheduleRender = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(renderCursor);
+    };
+
+    const handleMouseMove = (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      visible = true;
+      const target = e.target;
+      pointer = Boolean(
+        target?.closest?.('a, button, [role="button"], input, textarea, select, label[for]')
+      );
+      scheduleRender();
+    };
+
+    const handleMouseLeave = () => {
+      visible = false;
+      scheduleRender();
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
+
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, []);
-  if (!isVisible) return null;
+
   return (
-    <div className="hidden lg:block">
-      <div 
+    <div className="hidden lg:block pointer-events-none">
+      <div
+        ref={dotRef}
         className="cursor-dot"
-        style={{ 
-          left: `${position.x}px`, 
-          top: `${position.y}px`,
-          transform: `translate(-50%, -50%) scale(${isPointer ? 1.5 : 1})`,
-        }}
+        style={{ left: 0, top: 0, opacity: 0 }}
       />
-      <div 
+      <div
+        ref={circleRef}
         className="cursor-circle"
-        style={{ 
-          left: `${position.x}px`, 
-          top: `${position.y}px`, 
-          transform: `translate(-50%, -50%) scale(${isPointer ? 1.6 : 1})`,
-          borderColor: isPointer ? '#A75D2B' : 'rgba(167, 93, 43, 0.4)',
-          backgroundColor: isPointer ? 'rgba(167, 93, 43, 0.08)' : 'transparent'
-        }}
+        style={{ left: 0, top: 0, opacity: 0 }}
       />
     </div>
   );

@@ -42,10 +42,10 @@ const WorkJourney = () => {
               return (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: false, amount: 0.28 }}
+                  transition={{ duration: 0.45, delay: Math.min(index, 3) * 0.07 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   className={`p-6 md:p-8 rounded-2xl bg-sand-card border transition-all duration-300 ${
                     isExpanded 
                       ? 'border-bronze shadow-lg ring-1 ring-bronze/30' 
@@ -129,10 +129,10 @@ const WorkJourney = () => {
             {EDUCATION.map((edu, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, x: 16 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                viewport={{ once: false, amount: 0.28 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                viewport={{ once: true, amount: 0.15 }}
                 className="p-6 md:p-8 rounded-2xl bg-sand-card border border-sand-border hover:border-bronze shadow-sm transition-all duration-300 relative group"
               >
                 <div className="flex justify-between items-start mb-3">

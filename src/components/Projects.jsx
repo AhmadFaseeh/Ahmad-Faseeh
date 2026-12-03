@@ -15,13 +15,13 @@ const laneOf = (project) => project.lane || 'web';
 const ProjectCard = ({ project, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      viewport={{ once: false, amount: 0.25 }}
+      transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
       className="group"
     >
-      <div className="bg-sand-card border border-sand-border rounded-2xl overflow-hidden transition-all duration-400 hover:border-bronze hover:-translate-y-2 hover:shadow-xl flex flex-col h-full shadow-sm">
+      <div className="bg-sand-card border border-sand-border rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] duration-300 hover:border-bronze hover:-translate-y-1.5 hover:shadow-xl flex flex-col h-full shadow-sm">
         
         {/* Preview Header & Mockup */}
         <div className="p-4 md:p-6 pb-0 bg-sand-medium/40">
